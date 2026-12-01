@@ -1,0 +1,90 @@
+/* Only the popup uses this frame; the contact directory is unchanged. */
+.decorated-friend-panel { padding: 8px; }
+.friend-dialog-frame {
+  position: relative;
+  container-type: inline-size;
+  width: min(480px, calc(100vw - 16px), calc((100dvh - 16px) * .666));
+  aspect-ratio: 1024 / 1538;
+  background: var(--skin-friend-profile-dialog-frame, url('/friend-profile-dialog-frame.png')) center / contain no-repeat;
+}
+.decorated-friend-panel .friend-dialog-frame > .friend-profile-card {
+  --profile-unit: min(1px, .25cqw);
+  position: absolute; inset: 13% 12% 12%;
+  width: auto; max-width: none; max-height: none; min-height: 0;
+  padding: 0 3px 8px; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #b99ddd transparent;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.decorated-friend-panel .character-profile-back {
+  position: static; width: fit-content; margin: 0 0 12px;
+  padding: 6px 12px; border: 1px solid #ccb3e9; border-radius: 16px;
+  color: #7850b6; background: linear-gradient(135deg,#fff,#eae0ff);
+}
+.decorated-friend-panel .friend-profile-card .contact-profile-avatar {
+  width: 30%; height: auto; aspect-ratio: 1; margin: 0 auto;
+  display: grid; place-items: center; overflow: hidden;
+  border: 2px solid #dfbda6; border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff9, 0 0 0 4px #c7a3ed;
+  background: linear-gradient(135deg,#f7f0ff,#dacef5); color: #8560cf;
+  font-size: clamp(22px,3vw,32px);
+}
+.decorated-friend-panel .contact-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.decorated-friend-panel .friend-profile-card h2 { margin: 15px 0; font-size: 20px; color: #493881; overflow-wrap: anywhere; }
+.decorated-friend-panel .contact-profile-rows { display: grid; gap: 8px; margin: 18px 0; border: 0; }
+.decorated-friend-panel .contact-profile-rows > div {
+  display: flex; align-items: center; gap: 7px; min-width: 0;
+  padding: 10px 8px; border: 1px solid #ceb9eb; border-radius: 14px;
+  background: linear-gradient(120deg,#fff9,#ede5ff99);
+}
+.decorated-friend-panel .contact-profile-rows span { flex: 0 0 48px; color: #9474c5; font-size: 11px; }
+.decorated-friend-panel .contact-profile-rows strong { flex: 1; min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #514181; font-size: 11px; }
+.decorated-friend-panel .friend-copy-button { flex: 0 0 28px; padding: 4px; }
+.decorated-friend-panel .contact-profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.decorated-friend-panel .friend-message-button,
+.decorated-friend-panel .delete-friend-button { min-width: 0; padding: 12px 5px; border-radius: 12px; border: 1px solid #d6b3aa; font-size: 11px; }
+.decorated-friend-panel .friend-message-button { background: linear-gradient(135deg,#9472d5,#6545ad); color: #fff; }
+.decorated-friend-panel .delete-friend-button { background: linear-gradient(135deg,#fff,#f1eaff); color: #d64b69; }
+.decorated-friend-panel .delete-friend-hint { color: #947f9e; font-size: 10px; line-height: 1.6; }
+.decorated-friend-panel .friend-copy-notice:empty { display: none; }
+
+/* Fit the full profile into the frame, scaling all vertical spacing together. */
+.decorated-friend-panel .friend-profile-card .character-profile-back {
+  margin: 0 0 calc(8 * var(--profile-unit));
+  padding: calc(5 * var(--profile-unit)) calc(10 * var(--profile-unit));
+  font-size: calc(12 * var(--profile-unit));
+}
+.decorated-friend-panel .friend-profile-card .contact-profile-avatar {
+  width: calc(66 * var(--profile-unit));
+  height: calc(66 * var(--profile-unit));
+  font-size: calc(25 * var(--profile-unit));
+}
+.decorated-friend-panel .friend-profile-card h2 {
+  margin: calc(10 * var(--profile-unit)) 0;
+  font-size: calc(19 * var(--profile-unit)); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.decorated-friend-panel .friend-profile-card .contact-profile-rows {
+  margin: calc(10 * var(--profile-unit)) 0;
+  gap: calc(6 * var(--profile-unit));
+}
+.decorated-friend-panel .friend-profile-card .contact-profile-rows > div {
+  box-sizing: border-box;
+  height: calc(38 * var(--profile-unit));
+  padding: calc(4 * var(--profile-unit)) calc(8 * var(--profile-unit));
+  gap: calc(6 * var(--profile-unit));
+}
+.decorated-friend-panel .friend-profile-card .contact-profile-rows span,
+.decorated-friend-panel .friend-profile-card .contact-profile-rows strong { font-size: calc(11 * var(--profile-unit)); }
+.decorated-friend-panel .friend-profile-card .contact-profile-rows span { flex-basis: calc(48 * var(--profile-unit)); }
+.decorated-friend-panel .friend-copy-button { flex-basis: calc(26 * var(--profile-unit)); padding: calc(3 * var(--profile-unit)); }
+.decorated-friend-panel .friend-copy-button svg { width: calc(18 * var(--profile-unit)); height: calc(18 * var(--profile-unit)); }
+.decorated-friend-panel .friend-profile-card .contact-profile-actions { margin: 0; gap: calc(8 * var(--profile-unit)); }
+.decorated-friend-panel .friend-profile-card .contact-profile-actions button {
+  height: calc(36 * var(--profile-unit)); min-height: 0;
+  padding: 0 calc(5 * var(--profile-unit)); font-size: calc(12 * var(--profile-unit));
+}
+.decorated-friend-panel .friend-profile-card .delete-friend-hint,
+.decorated-friend-panel .friend-profile-card .friend-copy-notice {
+  margin: calc(7 * var(--profile-unit)) 0 0;
+  font-size: calc(10 * var(--profile-unit)); line-height: 1.5;
+}

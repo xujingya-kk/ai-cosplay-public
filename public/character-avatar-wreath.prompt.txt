@@ -1,0 +1,7 @@
+Use case: precise-object-edit
+Asset type: transparent PNG ornament used around a dynamic circular avatar in a fantasy profile UI.
+Input images: Image 1 is reference only; extract the visual language of the circled avatar ornament.
+Primary request: create a centered circular ornate wreath with thin gold orbit rings, curved crescent filigree, three purple iris blossoms, tiny lavender butterflies and sparkling star charms surrounding an EMPTY circular center. The center must be fully transparent so a live avatar image can be placed under this ornament.
+Style/medium: delicate luminous anime fantasy UI ornament, violet, pale lavender, white, and warm gold.
+Composition/framing: symmetrical square asset; wreath occupies most of the canvas but stays clear of the outer edges.
+Constraints: genuinely transparent background and transparent central aperture; no people, no portrait, no text, no letters, no icons, no watermark.

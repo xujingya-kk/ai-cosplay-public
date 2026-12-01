@@ -1,0 +1,127 @@
+/* The page is fixed; each collection owns its scroll area and shows two rows. */
+.settings-detail-page[aria-label="喜欢的帖子页面"] {
+  overflow: hidden;
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-inner {
+  height: 100%; min-height: 0;
+  display: flex; flex-direction: column;
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-header {
+  flex: 0 0 auto;
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-content {
+  flex: 1; min-height: 0; padding-bottom: 0;
+  display: flex; flex-direction: column;
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-section-title,
+.settings-detail-page[aria-label="喜欢的帖子页面"] .auth-error {
+  flex: 0 0 auto;
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-list {
+  flex: 0 1 auto; min-height: 0; align-content: start;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid #c9b5e1;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fffcfff5, #f0ebfff5);
+  box-shadow: 0 8px 24px #68518524;
+  grid-auto-rows: max-content;
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; scrollbar-gutter: stable;
+  scrollbar-width: thin; scrollbar-color: #b69bd6 transparent;
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-empty {
+  min-height: 0; overflow-y: auto;
+}
+.settings-detail-page[aria-label="收藏页面"] {
+  overflow: hidden;
+}
+.settings-detail-page[aria-label="收藏页面"] .settings-detail-inner {
+  height: 100%; min-height: 0; padding: 16px clamp(18px, 3vw, 44px);
+  display: flex; flex-direction: column;
+}
+.settings-detail-page[aria-label="收藏页面"] .settings-detail-header {
+  flex: 0 0 auto; padding-bottom: 10px;
+}
+.settings-detail-page[aria-label="收藏页面"] .settings-detail-content {
+  flex: 1; min-height: 0; padding: 10px 0 0;
+  display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.favorite-group { min-height: 0; display: flex; flex-direction: column; }
+.favorite-group .settings-detail-section-title {
+  flex: 0 0 auto; margin: 0 0 6px; padding-left: 16px;
+}
+.favorite-group .settings-detail-section-title h2 { font-size: 18px; }
+.favorite-group > .settings-detail-list {
+  flex: 1; min-height: 0; container-type: size;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: calc((100% - 10px) / 2); align-content: start;
+  gap: 10px; padding: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-gutter: stable; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #b69bd6 transparent;
+}
+.favorite-group .settings-detail-item {
+  --favorite-unit: min(1px, .072674cqw, .208333cqh);
+  height: 100%; min-height: 0; margin: 0; overflow: hidden;
+  /* Each row is half the list height. Keep content inside the visible frame,
+     not in the bitmap's transparent top and bottom areas. */
+  padding: 12cqh 12% 10cqh;
+  border: 0; border-radius: 0; background: transparent;
+}
+.favorite-group .settings-detail-item::before {
+  inset: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none;
+  /* Trim the original transparent margins within the decorative layer. */
+  background-size: 100% 210%; background-position: center;
+}
+.favorite-group .favorite-story-card::before { background-size: 100% 270%; }
+.favorite-group .favorite-story-card { padding-block: calc(9cqh + 16 * var(--favorite-unit)) 9cqh; }
+.favorite-group .settings-detail-item-head { gap: calc(12 * var(--favorite-unit)); font-size: calc(14 * var(--favorite-unit)); line-height: 1.4; }
+.favorite-group .settings-detail-item-head h3 { font-size: calc(16 * var(--favorite-unit)); margin: calc(2 * var(--favorite-unit)) 0 0; line-height: 1.4; }
+.favorite-group .settings-detail-item-head small { font-size: calc(11 * var(--favorite-unit)); }
+.favorite-group .settings-detail-item-head button {
+  padding: calc(5 * var(--favorite-unit)) calc(10 * var(--favorite-unit));
+  font-size: calc(11 * var(--favorite-unit)); line-height: 1.4;
+  border-radius: calc(9 * var(--favorite-unit));
+}
+.favorite-group .favorite-announcement-preview,
+.favorite-group .favorite-story-card > p { margin-top: calc(6 * var(--favorite-unit)); }
+.favorite-group .settings-detail-item p { font-size: calc(14 * var(--favorite-unit)); line-height: 1.5; }
+.favorite-group .favorite-announcement-card footer { margin-top: calc(4 * var(--favorite-unit)); font-size: calc(12 * var(--favorite-unit)); line-height: 1.4; gap: calc(12 * var(--favorite-unit)); }
+.favorite-group .favorite-announcement-card footer small { font-size: calc(11 * var(--favorite-unit)); }
+.favorite-group > .settings-detail-empty { min-height: 0; overflow: auto; margin: 0; padding: 20px; }
+.favorite-group > .auth-error { flex: 0 0 auto; margin: 0 0 6px; }
+
+/* Collected stories share one panel, with content-sized rows. */
+.favorite-group > .favorite-story-list {
+  flex: 0 1 auto;
+  container-type: normal;
+  grid-auto-rows: max-content;
+  gap: 0;
+  border: 1px solid #c9b5e1;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fffcfff5, #f0ebfff5);
+  box-shadow: 0 8px 24px #68518524;
+}
+.favorite-group .favorite-story-card {
+  --favorite-unit: 1px;
+  height: auto;
+  padding: 16px clamp(14px, 3vw, 30px);
+  box-shadow: none;
+}
+.favorite-group .favorite-story-card::before { content: none; }
+.favorite-group .favorite-story-card + .favorite-story-card { border-top: 1px solid #dbcee9; }
+.favorite-group .favorite-story-card h3 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.favorite-group .favorite-story-card .settings-detail-item-head button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.favorite-group .favorite-story-card > p {
+  margin: 8px 0 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}

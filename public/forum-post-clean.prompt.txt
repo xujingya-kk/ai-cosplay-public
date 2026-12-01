@@ -1,0 +1,2 @@
+Built-in imagegen edit of public/forum-canvases.png.
+Produce ONLY the LOWER rectangular post card as a separate clean background. Remove sample avatar and ring, ellipsis, heart/comment/share icons and vertical separators. Preserve ornate lavender/gold border, corner filigree, continuous lavender panel surface and horizontal footer divider. Transparent outside the rounded card. No upper composer, new ornaments, text or opaque rectangular patches.

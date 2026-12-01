@@ -1,0 +1,4 @@
+Tool: built-in image_gen (edit, transparent_background=true).
+Source: codex-clipboard-2caa327f-00fb-4bc6-906f-06aee6f1ae88.png
+Prompt:
+Use case: precise-object-edit. Edit target: supplied lavender floral UI frame. Remove ONLY the baked-in search field including magnifier, and both baked-in contact rows including rounded rectangles, circles, purple avatar disks and white symbols in the LEFT pane. Inpaint those areas seamlessly with the existing pale lavender flowing interior. Preserve the full floral border, gold trim, butterflies, gems, aspect ratio and vertical divider at about 42% of width. Both panes must be completely blank for real HTML controls. No text, icons, buttons or placeholders. Preserve opaque pale interior and genuine transparent exterior; clean stray white/magenta edge artifacts without removing floral decorations. Return full uncropped frame.

@@ -1,0 +1,6 @@
+/* Settings is a workspace view, not an overlay beneath the game invitation.
+   Hide (rather than unmount) game surfaces so their current stage is retained. */
+.app-shell:has(> :is(.settings-popover, .settings-detail-page, .account-profile-page)) > :is(.game-invitation, .game-clean-hall, .game-page, .story-creation-page) {
+  display: none !important;
+}
+.app-shell:has(> .account-profile-page) > :is(.settings-popover, .settings-detail-page, .forum-post-detail) { display: none !important; }

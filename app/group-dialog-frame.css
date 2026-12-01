@@ -1,0 +1,65 @@
+/* The artwork is decoration only; all controls remain real HTML. */
+.modal-backdrop:has(> .group-modal) { z-index: 50; }
+.group-modal {
+  position: relative;
+  isolation: isolate;
+  width: min(1000px, calc(100vw - 24px), calc((100dvh - 24px) * 1.39245));
+  height: auto;
+  aspect-ratio: 1476 / 1060;
+  display: block;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  color: #514075;
+}
+.group-modal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--skin-group-dialog-frame, url('/group-dialog-frame.png')) center / contain no-repeat; pointer-events: none; }
+.group-modal .group-left, .group-modal .group-right {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.group-modal .group-left { inset: 29% 61% 18% 10%; }
+.group-modal .group-right { inset: 20% 12% 25% 46%; }
+.group-modal .group-title { flex: 0 0 auto; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.group-modal .group-title h2 { color: #513b7b; font-size: 15px; }
+.group-modal .group-title span { color: #8c77a9; }
+.group-modal .group-search { flex: 0 0 34px; border: 1px solid #c8afea; border-radius: 18px; background: #ffffff80; }
+.group-modal .group-list, .group-modal .selected-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b297d5 transparent; }
+.group-modal .group-list {
+  flex: 0 1 auto;
+  margin-top: 10px;
+  max-height: 162px; /* Three 50px rows and two 6px gaps. */
+  display: grid;
+  grid-auto-rows: 50px;
+  align-content: start;
+  gap: 6px;
+  scrollbar-gutter: stable;
+}
+.group-modal .group-contact { min-width: 0; height: 50px; margin-bottom: 0; padding: 8px; gap: 8px; background: #ffffff66; border: 1px solid #e0d2ef; border-radius: 12px; }
+.group-modal .group-contact strong { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.group-modal .group-contact:hover, .group-modal .group-contact.checked { background: #e2d3f7b3; border-color: #b69ad9; }
+.group-modal .check { flex: 0 0 17px; }
+.group-modal .checked .check { background: #8968bf; border-color: #8968bf; }
+.group-modal .avatar { flex: 0 0 32px; width: 32px; height: 32px; }
+.group-modal .selected-character { color: #59427c; border-color: #d8c6eb; }
+.group-modal .selected-character > span { min-width: 0; overflow-wrap: anywhere; }
+.group-modal .selected-character button { flex: 0 0 28px; min-height: 28px; color: #8060aa; }
+.group-modal .group-actions { flex: 0 0 auto; gap: 10px; padding-top: 12px; }
+.group-modal .group-actions button { width: auto; min-width: 76px; padding: 10px 16px; border-radius: 10px; }
+.group-modal .cancel-button { border: 1px solid #c7afe3; background: #faf6ffcc; color: #72539c; }
+.group-modal .finish-button { background: #8060b7; color: white; }
+.group-modal .finish-button:disabled { background: #d6c9e7; color: #9a87b1; }
+.group-modal button:focus-visible, .group-modal .group-search:focus-within { outline: 2px solid #8968bf; outline-offset: -2px; }
+/* Keep controls readable on narrow or short screens without stretching art. */
+@media (max-width: 650px), (max-height: 480px) {
+  .group-modal { width: min(560px, calc(100vw - 24px)); height: min(640px, calc(100dvh - 24px)); aspect-ratio: auto; display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); padding: 16px; gap: 16px; border: 1px solid #c7afe3; border-radius: 18px; background: #f2ebfa; }
+  .group-modal::before { opacity: .22; }
+  .group-modal .group-left, .group-modal .group-right { position: static; min-height: 0; }
+  .group-modal .group-right { border-top: 1px solid #d8c6eb; padding-top: 12px; }
+}

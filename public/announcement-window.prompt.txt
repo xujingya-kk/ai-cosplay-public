@@ -1,0 +1,4 @@
+Generated with built-in ImageGen.
+Reference: codex-clipboard-b3e7466b-17e5-4439-a563-4e13e7e8fc83.png
+Prompt:
+Use case: precise-object-edit. Edit target: attached announcement UI. Create a clean 3:2 background plate matching this exact fantasy watercolor scene. Keep arched starry windows, dark violet left, luminous sheer curtains on right, hanging golden stars and purple crystals, iris flowers on lower sides, books and crystal ball bottom left, envelope on floor. REMOVE all UI: left sidebar/search/icons, title text, entire central white composer panel and frame, lower white announcement card, pills and all text/icons/avatars. Fill removed areas with continuous corresponding window scenery. Preserve composition, lavender palette, delicate gold details and lighting. No UI panels, no text, no lettering, no people. This is only background art; actual interface is overlaid in HTML.

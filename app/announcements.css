@@ -1,0 +1,267 @@
+.app-shell:has(.announcement-directory) .announcement-card > .announcement-favorite-button {
+  position: absolute; left: 83.15%; top: 39.3%; transform: translate(-50%, -50%);
+  z-index: 3; width: 44px; height: 44px; padding: 10px; border: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  background: transparent; color: #7654d9; cursor: pointer;
+}
+.announcement-favorite-button svg { width: 100%; height: 100%; fill: currentColor; stroke: currentColor; stroke-width: 1.5; opacity: 0; }
+.app-shell:has(.announcement-directory) .announcement-card > .announcement-favorite-button.is-saved { background: #f6f3fd; }
+.announcement-favorite-button.is-saved svg { opacity: 1; }
+.announcement-favorite-button:hover { box-shadow: 0 0 0 2px #9a7ae955; }
+.announcement-favorite-button:focus-visible { outline: 2px solid #7654d9; outline-offset: 2px; }
+.announcement-favorite-button:disabled { cursor: wait; }
+.announcement-favorite-notice { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 130; width: auto !important; padding: 10px 18px; border-radius: 12px; background: #f8f3ff; color: #61418e; box-shadow: 0 4px 20px #37245930; pointer-events: none; }
+.announcement-favorite-notice:empty { display: none; }
+.app-shell:has(.announcement-directory) .announcement-card > .announcement-actions {
+  position: absolute; z-index: 3; top: 32%; left: 83.15%; transform: translateX(-50%); width: 62px;
+  display: flex; flex-direction: column; gap: 7px;
+  background: #f6f3fc; border-radius: 20px; padding: 5px;
+}
+.announcement-actions button { width: 52px; min-height: 58px; padding: 2px; background: transparent; color: #7655ac; border-radius: 12px; display: grid; justify-items: center; cursor: pointer; }
+.announcement-actions img { width: 42px; height: 42px; object-fit: contain; mix-blend-mode: multiply; }
+.announcement-actions span { font-size: 10px; line-height: 14px; }
+.announcement-actions button:hover, .announcement-actions button[aria-pressed="true"] { background: #d9c5f5; }
+.announcement-actions button:focus-visible { outline: 2px solid #8058b9; outline-offset: 2px; }
+.announcement-actions button:disabled { opacity: .5; cursor: wait; }
+@media(max-width:700px) {
+  .app-shell:has(.announcement-directory) .announcement-card > .announcement-actions { left: auto; right: 1%; transform: none; width: 42px; padding: 2px; }
+  .announcement-actions button { width: 38px; min-height: 44px; }
+  .announcement-actions img { width: 30px; height: 30px; }
+}
+/* The reference canvas starts to the right of the persistent navigation rail. */
+.app-shell:has(.announcement-directory) {
+  --announcement-side: clamp(210px, 17vw, 300px);
+  grid-template-columns: 56px var(--announcement-side) minmax(0,1fr);
+  background: #777299 var(--skin-announcement-window, url('/announcement-window.png')) 56px center / calc(100% - 56px) 100% no-repeat;
+}
+.app-shell:has(.announcement-directory) > .nav-rail {grid-column:1;grid-row:1;z-index:3}
+.app-shell:has(.announcement-directory) > .sidebar {
+  grid-column:2;grid-row:1;min-width:0;padding:36px 24px;
+  background:linear-gradient(180deg,#514c709e,#8176a43d)!important;
+  border-right:1px solid #e6d6ff99;box-shadow:inset -4px 0 12px #e4ceff18;
+  backdrop-filter:blur(5px);
+}
+.app-shell:has(.announcement-directory) .search-box {margin:0 0 18px;background:#f9f4ffe0;border-radius:30px;min-height:38px}
+.announcement-directory {margin-top:0}
+.announcement-directory-title {padding:15px 17px;margin-bottom:12px;border:1px solid #ffffffb8;border-radius:12px;background:linear-gradient(110deg,#faf3ff,#dac6fa);color:#7653d4;font-size:15px;box-shadow:0 5px 18px #2c174422}
+.announcement-directory-title span {color:#7653d4;background:#cdb9f5;padding:3px 9px;border-radius:20px;font-size:12px}
+.announcement-directory-item {padding:14px 12px;margin:6px 0;color:#fff}
+.announcement-directory-item small {color:#e1d8ec}
+.announcement-directory-item:hover,.announcement-directory-item.active {background:#ede1ff33;border-radius:10px}
+.app-shell:has(.announcement-directory) > .community-page:not(.forum-page) {grid-column:3;grid-row:1;min-width:0;background:transparent;height:100dvh}
+.app-shell:has(.announcement-directory) .community-header {background:transparent;border:0;padding:42px clamp(28px,6vw,110px) 28px;min-height:132px;align-items:center}
+.app-shell:has(.announcement-directory) .community-header .eyebrow {display:none}
+.app-shell:has(.announcement-directory) .community-header h1 {font-family:Georgia,'Songti SC','SimSun',serif;font-size:40px;letter-spacing:5px;color:#fff2dc;text-shadow:0 3px 18px #352e60}
+.app-shell:has(.announcement-directory) .community-header h1::before {content:'✧';color:#ecd1b2;margin-right:20px}
+.app-shell:has(.announcement-directory) .community-header h1::after {content:' ──';font-size:24px;color:#dbc5b8}
+.app-shell:has(.announcement-directory) .community-header>span {color:#f6ecff;background:#43395e66;padding:6px 10px;border-radius:20px}
+.app-shell:has(.announcement-directory) .community-feed {padding:28px clamp(28px,6vw,110px) 100px;scrollbar-color:#b8a0de77 transparent;overscroll-behavior:contain}
+.app-shell:has(.announcement-directory) .community-feed>* {width:100%;max-width:1100px}
+.announcement-composer {
+  position:relative;isolation:isolate;box-sizing:border-box;padding:40px 56px 30px;margin:0 auto 52px;
+  border:1px solid #e1bcb0;border-radius:22px 9px 27px 10px;
+  background:linear-gradient(125deg,#fff8ffed,#f3ebffee 58%,#fcf4ffd9);
+  box-shadow:0 0 0 7px #d8c6eb99,0 0 0 9px #edcfc17a,0 0 0 18px #e6c9e329,0 20px 40px #49366e38;
+}
+.announcement-composer::before {content:'';position:absolute;inset:-15px -10px;z-index:-1;pointer-events:none;border:1px solid #e9ceb4;border-radius:38px 14px 45px 13px;transform:rotate(-1deg)}
+.announcement-composer::after {content:'✧';position:absolute;bottom:-23px;left:calc(50% - 18px);font-size:36px;color:#cda998;text-shadow:0 0 6px #fff;pointer-events:none}
+.announcement-composer>strong {font-size:13px;color:#8c73ac;margin-bottom:14px;font-weight:500}
+.announcement-composer input,.announcement-composer textarea {box-sizing:border-box;margin:12px 0;border:1px solid #dcd0f5;background:#fffaffc9;color:#594777;border-radius:13px;font-size:15px;padding:16px 19px;box-shadow:inset 0 1px 2px #af8ede14}
+.announcement-composer input {min-height:52px}
+.announcement-composer textarea {min-height:112px;line-height:1.7;resize:vertical}
+.announcement-composer input:focus,.announcement-composer textarea:focus {border-color:#a082da;box-shadow:0 0 0 3px #b299e52b}
+.announcement-composer>button {min-width:165px;min-height:46px;margin-top:14px;border-radius:14px;background:linear-gradient(125deg,#ac8de9,#8464d7);font-size:15px;box-shadow:0 4px 15px #9173cf25}
+.announcement-composer>button::before {content:'➤';display:inline-block;margin-right:9px;transform:rotate(-25deg)}
+.announcement-composer>button:disabled {background:linear-gradient(125deg,#bcaaed,#ab94de);color:#fff9;cursor:not-allowed}
+.app-shell:has(.announcement-directory) .announcement-card {position:relative;isolation:isolate;box-sizing:border-box;padding:25px 28px 32px;margin-bottom:24px;border:1px solid #fff9;border-radius:17px;background:linear-gradient(135deg,#fffbfff5,#f8f2fff0);box-shadow:0 14px 30px #64508224;overflow:hidden}
+.app-shell:has(.announcement-directory) .announcement-card::after {content:'';position:absolute;z-index:-1;right:0;bottom:0;width:28%;height:110px;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(#ffffff55,#ffffff88),var(--skin-announcement-window, url('/announcement-window.png')) right bottom/400% auto;border-radius:0 0 16px 0;pointer-events:none}
+.app-shell:has(.announcement-directory) .community-avatar {width:58px;height:58px;border:2px solid #fff;box-shadow:0 2px 12px #8d73b228}
+.app-shell:has(.announcement-directory) .community-author strong {font-size:15px;color:#675083}
+.app-shell:has(.announcement-directory) .community-author small {font-size:11px;color:#a699b7;margin-top:7px}
+.app-shell:has(.announcement-directory) .announcement-card h2 {font-size:20px;color:#614777;margin:20px 0 12px;overflow-wrap:anywhere}
+.app-shell:has(.announcement-directory) .announcement-card>p {font-size:15px;line-height:1.9;color:#736181;overflow-wrap:anywhere}
+.app-shell:has(.announcement-directory) .community-empty {border:1px solid #fff8;border-radius:16px;background:#fcf7ffe0;color:#837195;font-size:14px}
+
+/* Gold filigree, irises and crystal accents from the announcement reference. */
+.announcement-composer {
+  padding:68px 78px 54px;
+  border-color:#ead0ad;
+  background-image:var(--skin-announcement-ornaments, url('/announcement-ornaments.png')),linear-gradient(125deg,#fff9ffef,#f3ebffef 58%,#fcf4ffdc);
+  background-size:100% 100%,100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+  box-shadow:0 0 0 2px #f8e6d4b3,0 0 0 7px #d8c6eb99,0 0 0 9px #edcfc17a,0 0 0 18px #e6c9e329,0 20px 40px #49366e38;
+}
+.announcement-composer::before {inset:-19px -15px;border:1px solid #f1d8b3;border-radius:42px 16px 49px 16px;box-shadow:inset 0 0 0 1px #ffffff96}
+.announcement-composer::after {bottom:-27px;color:#dfb992;font-size:42px}
+.announcement-composer>strong {position:relative;z-index:1;padding-left:4px;color:#836594}
+.announcement-composer input,.announcement-composer textarea,.announcement-composer>button {position:relative;z-index:1}
+.app-shell:has(.announcement-directory) .announcement-card {
+  padding:48px 54px 52px;
+  border-color:#ead2b3;
+  border-radius:25px 10px 27px 12px;
+  background-image:var(--skin-announcement-ornaments, url('/announcement-ornaments.png')),linear-gradient(135deg,#fffcfff6,#f8f2fff2);
+  background-size:100% 100%,100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+  box-shadow:0 0 0 2px #fff2,0 0 0 5px #d9c5e570,0 14px 30px #64508224;
+}
+.app-shell:has(.announcement-directory) .announcement-card::before {
+  content:'✧';position:absolute;z-index:0;left:50%;top:-23px;transform:translateX(-50%);
+  color:#d5ad87;font-size:36px;text-shadow:0 0 7px #fff;
+}
+.app-shell:has(.announcement-directory) .announcement-card::after {z-index:0;opacity:.52}
+.app-shell:has(.announcement-directory) .announcement-card>* {position:relative;z-index:1}
+@media(max-width:1000px){.announcement-composer{padding:50px 52px 40px}.app-shell:has(.announcement-directory) .announcement-card{padding:38px 42px 43px}}
+@media(max-width:700px){.announcement-composer{padding:40px 28px 34px;background-size:115% 100%,100% 100%}.app-shell:has(.announcement-directory) .announcement-card{padding:35px 28px 40px;background-size:120% 100%,100% 100%}}
+
+/* Keep the panels clean: the reference uses fine corner accents, not a full art overlay. */
+.announcement-composer {
+  padding:44px 56px 34px;
+  background-image:linear-gradient(125deg,#fffafff2,#f6effff0 58%,#fcf7ffdf);
+  box-shadow:0 0 0 2px #f8e6d4b3,0 0 0 7px #d8c6eb80,0 16px 34px #49366e30;
+}
+.announcement-composer::before {
+  inset:-14px -12px;
+  z-index:0;
+  border:1px solid #e8c89d;
+  border-radius:36px 13px 42px 14px;
+  background:var(--skin-announcement-corner-butterfly, url('/announcement-corner-butterfly.png')) top right / 540px auto no-repeat;
+  box-shadow:inset 0 0 0 1px #ffffffa8;
+  transform:none;
+}
+.announcement-composer::after {z-index:1;bottom:-25px;font-size:34px;color:#d4a980}
+.announcement-composer>strong,.announcement-composer input,.announcement-composer textarea,.announcement-composer>button {z-index:2}
+.app-shell:has(.announcement-directory) .announcement-card {
+  padding:32px 38px 38px;
+  background-image:linear-gradient(135deg,#fffcfff4,#f8f2fff0);
+  box-shadow:0 0 0 1px #ecd0ab,0 0 0 4px #ffffff6b,0 12px 26px #64508220;
+}
+.app-shell:has(.announcement-directory) .announcement-card::before {
+  inset:-10px -9px;
+  z-index:0;
+  width:auto;height:auto;
+  transform:none;
+  color:transparent;
+  border:1px solid #ecd1ac;
+  border-radius:28px 10px 31px 12px;
+  background:var(--skin-announcement-corner-butterfly, url('/announcement-corner-butterfly.png')) top right / 390px auto no-repeat;
+  box-shadow:inset 0 0 0 1px #ffffffad;
+}
+.app-shell:has(.announcement-directory) .announcement-card::after {opacity:.28}
+@media(max-width:1000px){.announcement-composer{padding:38px 40px 32px}.announcement-composer::before{background-size:440px auto}.app-shell:has(.announcement-directory) .announcement-card{padding:28px 30px 34px}.app-shell:has(.announcement-directory) .announcement-card::before{background-size:320px auto}}
+@media(max-width:700px){.announcement-composer{padding:33px 24px 30px;background-image:linear-gradient(125deg,#fffafff2,#f6effff0)}.announcement-composer::before{background-size:310px auto}.app-shell:has(.announcement-directory) .announcement-card{padding:27px 24px 31px;background-image:linear-gradient(135deg,#fffcfff4,#f8f2fff0)}.app-shell:has(.announcement-directory) .announcement-card::before{background-size:250px auto}}
+@media(max-width:1000px){
+  .app-shell:has(.announcement-directory){--announcement-side:210px}
+  .app-shell:has(.announcement-directory)>.sidebar{padding:26px 14px}
+  .app-shell:has(.announcement-directory) .community-header{padding:30px 30px 16px;min-height:105px}
+  .app-shell:has(.announcement-directory) .community-feed{padding:24px 30px 70px}
+  .announcement-composer{padding:26px 24px}
+}
+@media(max-width:700px){
+  .app-shell:has(.announcement-directory){grid-template-columns:52px minmax(0,1fr);background-size:cover;background-position:center}
+  .app-shell:has(.announcement-directory)>.sidebar{display:none}
+  .app-shell:has(.announcement-directory)>.community-page:not(.forum-page){grid-column:2}
+  .app-shell:has(.announcement-directory) .community-header{padding:24px 18px;min-height:92px;gap:8px}
+  .app-shell:has(.announcement-directory) .community-header h1{font-size:27px;letter-spacing:2px}
+  .app-shell:has(.announcement-directory) .community-header h1::before{margin-right:6px}
+  .app-shell:has(.announcement-directory) .community-header h1::after{display:none}
+  .app-shell:has(.announcement-directory) .community-feed{padding:20px 22px 50px}
+  .announcement-composer{padding:20px 16px;margin-bottom:35px}
+  .app-shell:has(.announcement-directory) .announcement-card{padding:20px}
+}
+
+/* User-supplied announcement canvases; no changes to forum cards. */
+.app-shell:has(.announcement-directory) {
+  background-image: var(--skin-announcement-scene-v2, url('/announcement-scene-v2.png'));
+}
+.app-shell:has(.announcement-directory) .announcement-composer {
+  container-type: inline-size;
+  padding: clamp(44px, 6vw, 76px) 12% clamp(44px, 5vw, 66px);
+  margin: 0 auto 24px; border: 0; border-radius: 0;
+  background: var(--skin-announcement-editor-v2, url('/announcement-editor-v2.png')) center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+.app-shell:has(.announcement-directory) .announcement-composer::before,
+.app-shell:has(.announcement-directory) .announcement-composer::after { content: none; }
+.app-shell:has(.announcement-directory) .announcement-composer > strong { margin: 0 0 8px; color: #68518d; }
+.app-shell:has(.announcement-directory) .announcement-composer input,
+.app-shell:has(.announcement-directory) .announcement-composer textarea {
+  width: 100%; margin: 6px 0; padding: 12px 16px;
+  background: #fffcffe0; border: 1px solid #d4c1ef; border-radius: 10px;
+}
+.app-shell:has(.announcement-directory) .announcement-composer input { min-height: 44px; }
+.app-shell:has(.announcement-directory) .announcement-composer textarea { min-height: 100px; resize: vertical; }
+.app-shell:has(.announcement-directory) .announcement-composer > button { margin-top: 8px; min-height: 42px; }
+.app-shell:has(.announcement-directory) .announcement-card {
+  container-type: inline-size; position: relative; isolation: isolate;
+  /* Keep the upper butterfly inside the feed's scrollable clipping boundary. */
+  top: 0;
+  height: 580px; box-sizing: border-box;
+  display: grid; grid-template-rows: 56px 44px minmax(0, 1fr);
+  padding: 175px 17% 80px 14%; margin: 0 auto;
+  min-height: 0; border: 0; border-radius: 0; overflow: visible;
+  background: none; box-shadow: none;
+}
+.app-shell:has(.announcement-directory) .announcement-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  border: 0; border-radius: 0; box-shadow: none; transform: none;
+  background: var(--skin-announcement-post-clean, url('/announcement-post-clean.png')) center / 100% 100% no-repeat;
+  /* Omit the two baked-in pills above the panel; retain the top-right butterfly. */
+  clip-path: polygon(0 26%, 76% 26%, 76% 0, 100% 0, 100% 100%, 0 100%);
+}
+.app-shell:has(.announcement-directory) .announcement-card::after {
+  /* Show the supplied artwork directly, without a white cover layer. */
+  content: none;
+  display: none;
+}
+/* The raised reader card must not overlap the administrator's publish controls. */
+.app-shell:has(.announcement-directory) .announcement-composer ~ .announcement-card {
+  top: 0;
+}
+/* The artwork contains a large transparent upper band. Reclaim that space
+   between panels without changing their content or decorative frame sizes. */
+.app-shell:has(.announcement-directory) .announcement-composer + .announcement-card { margin-top: -100px; }
+.app-shell:has(.announcement-directory) .announcement-card + .announcement-card { margin-top: -120px; }
+.app-shell:has(.announcement-directory) .community-header { min-height: 96px; padding-top: 24px; padding-bottom: 12px; }
+.app-shell:has(.announcement-directory) .community-feed { padding-top: 8px; }
+.app-shell:has(.announcement-directory) .announcement-card::before,
+.app-shell:has(.announcement-directory) .announcement-card::after {
+  pointer-events: none;
+}
+.app-shell:has(.announcement-directory) .announcement-card .community-author {
+  min-height: 56px; gap: 14px; margin: 0;
+  background: transparent;
+}
+.app-shell:has(.announcement-directory) .announcement-card .community-author > div { min-width: 0; }
+.app-shell:has(.announcement-directory) .announcement-card .community-avatar { flex-shrink: 0; width: 54px; height: 54px; }
+.app-shell:has(.announcement-directory) .announcement-card h2 {
+  margin: 0; padding: 4px 0 10px; font-size: 20px; line-height: 1.4;
+  background: transparent;
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.app-shell:has(.announcement-directory) .announcement-card > p {
+  margin: 0; min-height: 0; padding: 0 10px 0 0;
+  /* Six rendered lines, following the responsive font size and line height. */
+  max-height: 10.8em;
+  max-height: 6lh;
+  align-self: start;
+  overflow-y: auto; overflow-x: hidden; overflow-wrap: anywhere;
+  overscroll-behavior-y: contain; scrollbar-width: thin;
+  scrollbar-color: #ab91d3 #ece3f580; scrollbar-gutter: stable;
+  background: transparent; white-space: pre-wrap; line-height: 1.8;
+}
+@media (max-width: 700px) {
+  .app-shell:has(.announcement-directory) .community-feed { padding: 14px 8px 40px; }
+  .app-shell:has(.announcement-directory) .announcement-composer { padding: 42px 11% 40px; }
+  .app-shell:has(.announcement-directory) .announcement-composer input, .app-shell:has(.announcement-directory) .announcement-composer textarea { font-size: 14px; padding: 10px; }
+  .app-shell:has(.announcement-directory) .announcement-composer > button { min-width: 0; width: 100%; }
+  .app-shell:has(.announcement-directory) .announcement-card { height: 500px; padding: 145px 13% 65px; grid-template-rows: 44px 40px minmax(0, 1fr); }
+  .app-shell:has(.announcement-directory) .announcement-card .community-author { min-height: 0; }
+  .app-shell:has(.announcement-directory) .announcement-card .community-author { gap: 8px; }
+  .app-shell:has(.announcement-directory) .announcement-card .community-avatar { width: 36px; height: 36px; }
+  .app-shell:has(.announcement-directory) .announcement-card h2 { font-size: 17px; }
+  .app-shell:has(.announcement-directory) .announcement-card > p { font-size: 14px; }
+  .app-shell:has(.announcement-directory) .announcement-composer + .announcement-card { margin-top: -70px; }
+  .app-shell:has(.announcement-directory) .announcement-card + .announcement-card { margin-top: -90px; }
+}

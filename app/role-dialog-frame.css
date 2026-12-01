@@ -1,0 +1,52 @@
+.modal-backdrop:has(> .role-modal) { z-index: 50; }
+.character-error-toast { z-index: 80; }
+.settings-panel.role-modal {
+  position: relative;
+  isolation: isolate;
+  width: min(580px, calc(100vw - 24px), calc((100dvh - 24px) * .78895));
+  height: auto;
+  aspect-ratio: 1114 / 1412;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+.role-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--skin-role-dialog-frame, url('/role-dialog-frame.png')) center / contain no-repeat;
+  pointer-events: none;
+}
+.role-dialog-content {
+  position: absolute;
+  inset: 18% 13% 17%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.role-modal .settings-head { flex: 0 0 auto; align-items: center; margin-bottom: 12px; gap: 8px; }
+.role-modal .settings-head h2 { margin: 0; color: #563489; font-size: 17px; }
+.role-modal .settings-head .eyebrow { display: none; }
+.role-modal .settings-head > button { width: 30px; height: 30px; border: 1px solid #bda1ed; border-radius: 50%; background: #ffffff99; color: #8861c6; flex-shrink: 0; }
+.role-dialog-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #b69adc transparent; padding: 2px 4px 8px; }
+.role-modal .mode-toggle { margin-bottom: 14px; border: 1px solid #c9b4eb; background: #b6a4dd22; border-radius: 12px; }
+.role-modal .mode-toggle button { border-radius: 10px; color: #9581ad; }
+.role-modal .mode-toggle button.selected { background: linear-gradient(135deg,#fff,#ece3ff); color: #7040c8; box-shadow: 0 3px 8px #9464cb44; }
+.role-modal label { color: #503178; margin: 14px 0; }
+.role-modal input:not([type=radio]), .role-modal textarea, .role-modal select { border: 1px solid #baa0e8; border-radius: 10px; background: #ffffff77; color: #493666; }
+.role-modal textarea { resize: vertical; min-height: 100px; padding-bottom: 22px; }
+.role-modal .suggestions { gap: 5px; margin: 4px 0; align-items: center; }
+.role-modal .suggestions button { background: #d9c9ee66; color: #64498d; }
+.role-modal .save-button { flex-shrink: 0; border: 1px solid #b48ce5; background: linear-gradient(125deg,#9670df,#5d3bab); box-shadow: 0 3px 10px #7850ba40; border-radius: 11px; margin-top: 10px; }
+.role-modal .settings-foot { flex-shrink: 0; margin: 8px 0 0; color: #917ba8; }
+@media (max-width: 480px), (max-height: 600px) {
+  .settings-panel.role-modal { width: min(460px, calc(100vw - 20px)); height: calc(100dvh - 24px); max-height: 650px; aspect-ratio: auto; border-radius: 22px; border: 1px solid #c9afe8; background: #f5efff; }
+  .role-modal::before { opacity: .35; }
+  .role-dialog-content { inset: 24px 24px; }
+}

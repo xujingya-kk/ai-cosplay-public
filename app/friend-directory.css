@@ -1,0 +1,472 @@
+.friend-profile-card .friend-copy-button { display: inline-flex; align-items: center; justify-content: center; padding: 4px; color: #6543cf; background: transparent; border: 0; cursor: pointer; }
+.friend-profile-card .friend-copy-button:focus-visible { outline: 2px solid #7654d2; outline-offset: 2px; }
+.friend-profile-card .friend-copy-notice { color: #6543a0; font-size: 12px; }
+/* Simplify only the popup; keep nickname editing in the contacts directory. */
+.friend-profile-panel .friend-profile-card .contact-profile-kicker,
+.friend-profile-panel .friend-profile-card .contact-type,
+.friend-profile-panel .friend-profile-card .friend-remark-editor {
+  display: none;
+}
+/* Align interactive content to the 1466 × 1073 reference artwork. */
+@media (min-width: 701px) {
+  .app-shell:has(.contact-detail .friend-profile-card) {
+    --directory-width: min(calc(100vw - 56px), calc(100dvh * 1466 / 1073));
+    --directory-height: calc(var(--directory-width) * 1073 / 1466);
+    --directory-left: calc(56px + (100vw - 56px - var(--directory-width)) / 2);
+    --directory-top: calc((100dvh - var(--directory-height)) / 2);
+    grid-template-columns: 56px minmax(0, 1fr);
+    background-size: var(--directory-width) var(--directory-height);
+    background-position: calc(50% + 28px) center;
+    background-color: #b8afd5;
+    position: relative;
+    isolation: isolate;
+  }
+  /* Reflect the adjoining scenery into wide-screen gutters without scaling the UI. */
+  .app-shell:has(.contact-detail .friend-profile-card)::before,
+  .app-shell:has(.contact-detail .friend-profile-card)::after {
+    content: "";
+    position: absolute;
+    top: var(--directory-top);
+    width: var(--directory-width);
+    height: var(--directory-height);
+    background: var(--skin-friend-directory-frame, url('/friend-directory-frame.png')) center / 100% 100% no-repeat;
+    transform: scaleX(-1);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card)::before {
+    left: calc(var(--directory-left) - var(--directory-width));
+  }
+  .app-shell:has(.contact-detail .friend-profile-card)::after {
+    left: calc(var(--directory-left) + var(--directory-width));
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) > .nav-rail {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    width: 56px;
+    z-index: 3;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) > .sidebar {
+    position: absolute;
+    left: var(--directory-left);
+    top: var(--directory-top);
+    width: calc(var(--directory-width) * .196);
+    height: var(--directory-height);
+    min-width: 0;
+    padding: 0 calc(var(--directory-width) * .013);
+    background: linear-gradient(180deg,#635999f5 0%,#7466a2f0 46%,#8378ac88 65%,transparent 100%) !important;
+    box-shadow: none;
+    z-index: 2;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) > .contact-detail {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow: visible;
+    position: static;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .search-box {
+    margin: 2.1vh 0 1.6vh;
+    border-radius: 30px;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-initial,
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact small {
+    display: none;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact {
+    min-height: 6.1vh;
+    margin-bottom: .8vh;
+    border: 1px solid transparent;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact .avatar {
+    width: clamp(36px,3.7vw,64px);
+    height: clamp(36px,3.7vw,64px);
+    flex-shrink: 0;
+    border: 1px solid #ffffff70;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact.active {
+    border-color: #efdcff;
+    background: linear-gradient(110deg,#e6d5fff0,#d8c5fae6);
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact.active strong {color:#4e3b7b}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card {
+    position: absolute;
+    inset: auto;
+    left: var(--directory-left);
+    top: var(--directory-top);
+    width: var(--directory-width);
+    height: var(--directory-height);
+    min-height: 0;
+    max-width: none;
+    padding: 0;
+    pointer-events: none;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card > * {
+    position: absolute;
+    box-sizing: border-box;
+    pointer-events: auto;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-avatar {
+    left: 58.6%; top: 19%;
+    transform: translate(-50%,-50%);
+    width: calc(var(--directory-width) * .124);
+    height: calc(var(--directory-width) * .124);
+    margin: 0;
+    border: 2px solid #fff !important;
+    box-shadow: none !important;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card h2 {
+    left: 36.5%; top: 30.8%; width: 44.5%;
+    margin: 0; font-size: clamp(18px,2vw,32px);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-type {
+    left:58.6%; top:35%; transform:translateX(-50%); margin:0;
+    font-size:clamp(10px,1vw,16px);
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-remark-editor {
+    left:37.2%; top:41.1%; width:43.4%; height:10.4%;
+    margin:0; padding:1.2vh 1.1vw;
+    background:#f8f4ff80; border-color:#dfd1f4;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-remark-editor label {min-width:0;font-size:clamp(11px,1.1vw,17px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-remark-editor input {width:100%;height:calc(var(--directory-height) * .047);min-height:22px;margin-top:4px;font-size:clamp(11px,1vw,16px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-remark-editor button {height:calc(var(--directory-height) * .047);min-height:22px;font-size:clamp(11px,1vw,16px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows {
+    left:38.3%; top:52.9%; width:40.8%; height:21.7%; margin:0;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows > div {height:25%;padding:.5vh 0;gap:1vw}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows span {flex-shrink:0;white-space:nowrap;font-size:clamp(11px,1.1vw,17px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows strong {min-width:0;max-width:78%;font-size:clamp(10px,1.05vw,16px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-actions {
+    left:44.9%; top:77.9%; width:27.4%; height:4.7%; margin:0;gap:1.5vw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-actions button {flex:1;min-width:0;padding:0 8px;font-size:clamp(11px,1.1vw,17px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .delete-friend-hint {left:36.5%;top:83.8%;width:44.5%;margin:0;font-size:clamp(9px,.9vw,14px)}
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-error {left:38%;top:51.6%;margin:0;font-size:11px}
+}
+
+/* Final friend-directory composition.  This deliberately avoids binding live
+   avatars and rows to pixels inside an illustration: both stay responsive. */
+@media (min-width: 701px) {
+  .app-shell:has(.contact-detail .friend-profile-card) {
+    grid-template-columns: 56px clamp(250px, 18vw, 315px) minmax(0, 1fr);
+    background: #7772a4 var(--skin-friend-directory-final, url('/friend-directory-final.png')) center / cover no-repeat !important;
+    isolation: auto;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card)::before,
+  .app-shell:has(.contact-detail .friend-profile-card)::after { display: none; }
+  .app-shell:has(.contact-detail .friend-profile-card) > .nav-rail {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    z-index: 4;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) > .sidebar {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    height: auto;
+    padding: 24px 17px 18px;
+    color: #fff;
+    background: linear-gradient(180deg, #3b3676b9, #62579ca6 58%, #403c778d) !important;
+    border-right: 1px solid #fff8;
+    box-shadow: 12px 0 32px #29225432;
+    backdrop-filter: blur(7px);
+    z-index: 2;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) > .contact-detail {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: 100vh;
+    padding: 24px clamp(28px, 5vw, 90px);
+    overflow: hidden;
+    background: transparent !important;
+  }
+
+  .app-shell:has(.contact-detail .friend-profile-card) .search-box {
+    height: 38px;
+    margin: 0 4px 20px;
+    padding: 0 13px;
+    color: #554d87;
+    background: #fffdf2e7;
+    border: 1px solid #fff;
+    border-radius: 24px;
+    box-shadow: 0 6px 15px #211c4d2b;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .search-box input { color: #4f477b; }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-section-toggle {
+    padding: 10px 9px;
+    color: #fff;
+    font-size: 12px;
+    text-shadow: 0 1px 2px #2821538c;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-section-toggle em,
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-section-toggle b { color: #fff; }
+  .app-shell:has(.contact-detail .friend-profile-card) .group-directory-toggle { border-top-color: #fff5; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-initial { display: block; padding: 5px 10px 2px; color: #e6e0ff; }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact {
+    min-height: 56px;
+    margin: 4px 0;
+    padding: 8px 10px;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 11px;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact strong { color: inherit; font-size: 13px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact small { display: block; color: #e5e0ff; }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact .avatar {
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border: 1px solid #fff9;
+    border-radius: 50% !important;
+    box-shadow: 0 3px 9px #20194b45;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact.active {
+    color: #443675;
+    background: linear-gradient(100deg, #fffdf0e2, #dcd0ffcc);
+    border-color: #fff9;
+    box-shadow: 0 6px 17px #231e5740;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact.active strong { color: #443675; }
+  .app-shell:has(.contact-detail .friend-profile-card) .directory-contact.active small { color: #766a9b; }
+
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card {
+    position: relative;
+    inset: auto;
+    left: auto !important;
+    top: auto !important;
+    width: min(780px, calc(100% - 28px));
+    height: auto;
+    min-height: min(780px, calc(100vh - 44px));
+    max-width: none;
+    padding: clamp(96px, 11vh, 128px) clamp(35px, 4.2vw, 68px) 43px;
+    color: #3f367d;
+    text-align: center;
+    background: linear-gradient(180deg, #fffffff0, #fcfaffbd 72%, #f8f4ff8a);
+    border: 1px solid #fff;
+    border-radius: 42% 42% 22px 22px / 17% 17% 22px 22px;
+    box-shadow: 0 13px 38px #4b3d8224, inset 0 0 0 1px #cdb9ec8c;
+    pointer-events: auto;
+    /* The illustrated frame is intentionally left of the geometric viewport
+       centre.  Anchor the live card to that visual centre instead. */
+    transform: translateX(clamp(-145px, -7vw, -88px)) !important;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card > * {
+    position: relative;
+    inset: auto;
+    left: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    pointer-events: auto;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-profile-kicker { display: none; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-avatar {
+    position: absolute;
+    left: 50%;
+    top: clamp(-10px, -1vh, 0px);
+    width: clamp(120px, 11vw, 154px);
+    height: clamp(120px, 11vw, 154px);
+    margin: 0;
+    overflow: hidden;
+    transform: translate(-50%, -31%);
+    border: 5px solid #fff !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 2px #d5b7ee, 0 0 0 7px #fff8, 0 10px 25px #46356652 !important;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-avatar::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border: 1px solid #bf96dd;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #f9eaff8c;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card h2 {
+    width: auto;
+    margin: 0 0 7px;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    color: #493578;
+    font-family: "STKaiti", "KaiTi", serif;
+    font-size: clamp(26px, 2.5vw, 36px);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-shadow: 0 1px #fff;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-type {
+    display: inline-block;
+    margin: 0 0 17px;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    padding: 6px 13px;
+    color: #7754bd;
+    background: #e9dcffb8;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-remark-editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: end;
+    width: 100%;
+    height: auto;
+    margin: 0 0 16px;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    padding: 14px;
+    text-align: left;
+    background: #fbf8ffe3;
+    border: 1px solid #d9c8f2;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px #fff;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-remark-editor label { color: #5d4b96; font-size: 13px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-remark-editor input { height: 42px; margin-top: 7px; padding: 0 12px; border: 1px solid #d2bcef; border-radius: 8px; background: #fffefa; font-size: 14px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-remark-editor button { height: 42px; padding: 0 16px; border-radius: 9px; background: linear-gradient(135deg, #8466dd, #5d42ba); color: #fff; font-size: 13px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows {
+    width: 100%;
+    height: auto;
+    margin: 0 0 20px;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    text-align: left;
+    border-top-color: #d9cdee;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows > div { height: auto; min-height: 49px; padding: 12px 3px; border-bottom-color: #e1d9ef; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows span { color: #756a9e; font-size: 14px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows strong { max-width: 72%; color: #43347d; font-size: 14px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-actions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    gap: 18px;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-actions button { min-height: 46px; padding: 0 26px; border-radius: 10px; font-size: 14px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-message-button { background: linear-gradient(135deg, #9875e4, #6244be); box-shadow: 0 5px 12px #6444b742; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .delete-friend-button { color: #ef6f79; background: #fffaf9; border-color: #f3aab0; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .delete-friend-hint { width: auto; margin: 12px 0 0; left: auto !important; top: auto !important; transform: none !important; color: #9589b4; font-size: 11px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-error { margin: 0 0 8px; left: auto !important; top: auto !important; transform: none !important; }
+}
+
+@media (max-width: 700px) {
+  .app-shell:has(.contact-detail .friend-profile-card) { background: #7772a4 var(--skin-friend-directory-final, url('/friend-directory-final.png')) center / cover no-repeat !important; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail { background: #fff8 !important; }
+}
+
+/* Supplied 1383 x 1137 transparent friend card. All live elements share its coordinates. */
+@media (min-width: 701px) {
+  .app-shell:has(.contact-detail .friend-profile-card) { background: #c9c1e5 var(--skin-friend-scene-v2, url('/friend-scene-v2.png')) center / cover no-repeat !important; }
+  .app-shell:has(.contact-detail .friend-profile-card) > .contact-detail { padding: 20px; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card {
+    width: min(960px, 100%, calc((100dvh - 40px) * 1383 / 1137));
+    height: auto; min-height: 0; aspect-ratio: 1383 / 1137;
+    padding: 0; border: 0; border-radius: 0;
+    background: none !important; box-shadow: none !important;
+    transform: none !important; isolation: isolate; container-type: inline-size;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: var(--skin-friend-card-v2, url('/friend-card-v2.png')) center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  /* Cover only the baked-in copy glyph beside friend status (1035,858..1067,889).
+     Keep the other three glyphs and the surrounding artwork untouched. */
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card::before {
+    content: ""; position: absolute; z-index: 2;
+    left: 74.83731%; top: 75.46174%; width: 2.38612%; height: 2.81442%;
+    background: linear-gradient(135deg, #f1f1fd, #f4f3fe 50%, #f2f1fd);
+    pointer-events: none;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card > * { position: absolute; margin: 0; z-index: 2; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-avatar {
+    left: 50% !important; top: 17.85% !important;
+    width: 19.52%; height: 23.75%; min-height: 0; padding: 0;
+    transform: translate(-50%, -50%) !important; z-index: 0;
+    border: 0 !important; box-shadow: none !important;
+    background: #7561b0; overflow: hidden; border-radius: 50%;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-avatar::before { content: none; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card h2 {
+    left: 30% !important; top: 33.6% !important; width: 40%;
+    margin: 0; line-height: 1.2; font-size: 3.1cqw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-type {
+    left: 44.9% !important; top: 38.61% !important; width: 10.4%; height: 4.05%;
+    display: grid; place-items: center; padding: 0; margin: 0;
+    background: transparent; font-size: 1.45cqw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-remark-editor {
+    left: 23.14% !important; top: 47.05% !important; width: 54.38%; height: 8.8%;
+    display: block; padding: 0; margin: 0; border: 0; border-radius: 0;
+    background: transparent; box-shadow: none;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-remark-editor label { position: absolute; inset: 0 auto 0 0; width: 79.6%; font-size: 1.65cqw; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-remark-editor input {
+    position: absolute; left: 0; bottom: 0; width: 100%; height: 60%; min-height: 0;
+    margin: 0; padding: 0 1cqw; border: 0; background: transparent; font-size: 1.65cqw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-remark-editor button {
+    position: absolute; right: 0; bottom: 0; width: 18.22%; height: 60%; min-height: 0;
+    padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 1.5cqw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows {
+    left: 22.78% !important; top: 59.1% !important; width: 54.95%; height: 19.61%;
+    display: grid; grid-template-rows: 59fr 59fr 59fr 46fr;
+    margin: 0; padding: 0 4.2% 0 1.7%; border: 0; background: transparent;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows > div { height: auto; min-height: 0; padding: 0; border: 0; align-items: center; gap: 1cqw; line-height: 1.2; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows > div { position: relative; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-copy-button {
+    position: absolute; right: -3.9cqw; top: 50%; transform: translateY(-50%);
+    width: 3.2cqw; height: 3.8cqw; min-width: 24px; min-height: 24px;
+    padding: 0; border-radius: 4px; background: transparent;
+  }
+  /* The artwork already draws the icon; this button supplies its hit target. */
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-copy-button svg { opacity: 0; }
+  .app-shell:has(.contact-detail .friend-profile-card) .friend-copy-button:hover { background: #8c68d51c; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .friend-copy-notice {
+    left: 23%; top: 93%; width: 54%; margin: 0; font-size: 1.4cqw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows span { font-size: 1.6cqw; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-rows strong { max-width: 76%; font-size: 1.5cqw; overflow-wrap: anywhere; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-actions {
+    left: 30.95% !important; top: 81.53% !important; width: 38.54%; height: 5.37%;
+    display: grid; grid-template-columns: 252fr 255fr; gap: 4.88%;
+    margin: 0;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-actions button {
+    width: 100%; height: 100%; min-height: 0; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 0 0 5cqw; border: 0; background: transparent;
+    box-shadow: none; line-height: 1; font-size: 1.65cqw;
+  }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .delete-friend-hint { left: 23% !important; top: 89% !important; width: 54%; margin: 0; font-size: 1.25cqw; }
+  .app-shell:has(.contact-detail .friend-profile-card) .contact-detail .friend-profile-card .contact-profile-error { left: 23% !important; top: 57.5% !important; margin: 0; font-size: 1.2cqw; }
+}
+@media (max-width: 700px) {
+  .app-shell:has(.contact-detail .friend-profile-card) { background: #c9c1e5 var(--skin-friend-scene-v2, url('/friend-scene-v2.png')) center / cover no-repeat !important; }
+}

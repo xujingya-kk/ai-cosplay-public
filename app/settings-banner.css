@@ -1,0 +1,165 @@
+/* Keep the supplied 2171 × 724 bitmap proportional, including its transparent margins. */
+.favorite-story-list { container-type: inline-size; gap: 20px; }
+.settings-detail-item.favorite-story-card {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  height: max(200px, 16cqw); padding: 40px 12%;
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.favorite-story-card::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100%, 1300px); aspect-ratio: 2022 / 778;
+  background: var(--skin-favorite-story-frame, url('/favorite-story-frame.png')) center / contain no-repeat;
+}
+.favorite-story-card .settings-detail-item-head { flex: 0 0 auto; gap: 12px; }
+.favorite-story-card .settings-detail-item-head > div { min-width: 0; }
+.favorite-story-card h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.favorite-story-card > p {
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  margin: 10px 0 0;
+}
+@media (max-width: 700px) {
+  .settings-detail-item.favorite-story-card {
+    padding-inline: 20px; border-radius: 18px; background: #f8f3ff;
+  }
+}
+.settings-detail-item.favorite-announcement-card {
+  box-sizing: border-box; height: 168px; padding: 20px 12%;
+  display: flex; flex-direction: column; cursor: pointer;
+  position: relative; isolation: isolate; overflow: visible;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.settings-detail-list:has(> .favorite-announcement-card) {
+  gap: 100px;
+  padding-block: 44px;
+}
+.favorite-announcement-card::before {
+  content: ""; position: absolute; inset: -44px 0;
+  pointer-events: none; z-index: -1;
+  /* The central frame stays behind the content; ornaments extend outside it. */
+  background: var(--skin-favorite-announcement-frame, url('/favorite-announcement-frame.png')) center / 100% auto no-repeat;
+}
+@media (max-width: 1000px) {
+  .settings-detail-item.favorite-announcement-card {
+    padding-inline: 24px; overflow: hidden; border-radius: 18px;
+    background: #f8f3ff;
+  }
+  .favorite-announcement-card::before {
+    background-size: auto 510px;
+  }
+  .settings-detail-list:has(> .favorite-announcement-card) {
+    gap: 20px; padding-block: 0;
+  }
+}
+.favorite-announcement-card:focus-visible { outline: 2px solid #8065c8; outline-offset: 3px; }
+.favorite-announcement-card .settings-detail-item-head { flex: 0 0 auto; }
+.favorite-announcement-card .settings-detail-item-head > div { min-width: 0; }
+.favorite-announcement-card h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.favorite-announcement-preview { flex: 1; min-height: 0; overflow: hidden; margin-top: 10px; }
+.favorite-announcement-preview p { margin: 0; }
+.favorite-announcement-card footer { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex: 0 0 auto; margin-top: 6px; color: #8f80a5; }
+.favorite-announcement-card footer small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.favorite-announcement-more { flex: 0 0 auto; color: #7052aa; }
+.settings-detail-page[aria-label="喜欢的帖子页面"] .settings-detail-section-title {
+  padding-left: 28px;
+}
+.settings-detail-item.liked-post-card {
+  min-width: 0;
+  padding: 16px clamp(14px, 3vw, 34px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.liked-post-card + .liked-post-card { border-top: 1px solid #dbcee9; }
+.liked-post-card:hover { background: #eee6fa88; }
+.liked-post-card:focus-visible { outline: 2px solid #8065c8; outline-offset: -3px; }
+.liked-post-card .settings-detail-item-head h3 { margin: 0; font-size: 17px; }
+.liked-post-preview { margin-top: 8px; max-height: 8rem; overflow: hidden; }
+.liked-post-card .liked-post-preview p { margin: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.65; }
+.liked-post-card .liked-post-image { display: block; max-width: 100%; max-height: 7rem; margin-top: 6px; object-fit: contain; border-radius: 8px; }
+.liked-post-more { display: block; text-align: right; font-size: 12px; color: #7052aa; }
+.settings-detail-page[aria-label="界面切换页面"] {
+  background-image: var(--skin-settings-interface-background, url('/settings-interface-background.png'));
+}
+.settings-detail-page[aria-label="收藏页面"] {
+  background-image: var(--skin-settings-favorites-background, url('/settings-favorites-background.png'));
+}
+.settings-detail-page[aria-label="喜欢的帖子页面"] {
+  background-image: var(--skin-settings-likes-background, url('/settings-likes-background.png'));
+}
+.settings-detail-page[aria-label="管理员角色创建概况页面"] {
+  background-image: var(--skin-settings-admin-background, url('/settings-admin-background.png'));
+}
+.app-shell .settings-popover {
+  container-type: inline-size;
+  gap: 0 !important;
+  padding-block: 28px 20px !important;
+  --settings-card-height: min(12.2449cqw, 120px);
+  --settings-control-height: min(4.4898cqw, 44px);
+  /* Match 12% of the card width, which is capped at 980px, not the page width. */
+  --settings-card-inset: min(12cqw, 117.6px);
+}
+.app-shell .settings-popover > .settings-card {
+  min-height: var(--settings-card-height);
+  height: auto;
+  padding: calc((var(--settings-card-height) - var(--settings-control-height)) / 2) var(--settings-card-inset) !important;
+  margin: 0 0 min(.4082%, 4px);
+  /* Transparent pixels outside the banner must not enlarge the scroll area. */
+  overflow: clip;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: min(1.4286cqw, 14px);
+}
+.app-shell .settings-popover > .settings-page-head {
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+}
+.app-shell .settings-popover > .settings-card:last-child {
+  margin-bottom: 0;
+}
+.app-shell .settings-popover > .settings-card strong {
+  font-size: min(1.4286cqw, 14px);
+  line-height: 1.4;
+}
+.app-shell .settings-popover > .settings-card > b {
+  font-size: min(2.7551cqw, 27px);
+  line-height: 1;
+}
+.app-shell .settings-popover > .settings-card > .settings-action {
+  font-size: min(1.1224cqw, 11px) !important;
+  padding: min(.9184cqw, 9px) min(1.3265cqw, 13px) !important;
+  border-radius: min(.9184cqw, 9px) !important;
+  line-height: 1.4;
+}
+.app-shell .settings-popover > .settings-card > .settings-switch {
+  width: min(4.2857cqw, 42px) !important;
+  min-width: 0 !important;
+  height: min(2.449cqw, 24px);
+  padding: min(.3061cqw, 3px) !important;
+}
+.app-shell .settings-popover > .settings-card > .settings-switch i {
+  width: min(1.8367cqw, 18px);
+  height: min(1.8367cqw, 18px);
+}
+.app-shell .settings-popover > .settings-card > .settings-switch.on i {
+  transform: translateX(100%);
+}
+.app-shell .settings-popover > .settings-card::before {
+  inset: auto 0;
+  top: calc(var(--settings-card-height) / 2);
+  width: 100%; height: auto; aspect-ratio: 2171 / 724;
+  transform: translateY(-50%);
+  background: var(--skin-settings-banner-v3, url('/settings-banner-v3.png')) center / contain no-repeat;
+}
+.app-shell .settings-popover .settings-password-form {
+  margin-top: 32px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #faf6fff2;
+}
+@media (max-width: 700px) {
+  .app-shell .settings-popover { gap: 0 !important; }
+  .app-shell .settings-popover > .settings-card { padding-inline: var(--settings-card-inset) !important; }
+}

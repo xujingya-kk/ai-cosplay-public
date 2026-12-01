@@ -1,0 +1,47 @@
+/* Scope to the character popup; directory and friend profiles stay unchanged. */
+.decorated-character-panel { padding: 8px; }
+.character-dialog-frame {
+  position: relative;
+  width: min(460px, calc(100vw - 16px), calc((100dvh - 16px) * .60536));
+  aspect-ratio: 971 / 1604;
+  background: var(--skin-character-profile-dialog-frame, url('/character-profile-dialog-frame.png')) center / contain no-repeat;
+}
+.decorated-character-panel .character-dialog-frame > .contact-profile-card {
+  position: absolute; inset: 14% 12% 12%;
+  width: auto; max-width: none; max-height: none;
+  min-height: 0; padding: 0 3px 6px;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #b99ddd transparent;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.decorated-character-panel .character-profile-back {
+  position: static; width: fit-content; margin: 0 0 8px;
+  padding: 6px 12px; border: 1px solid #ccb3e9;
+  border-radius: 16px; color: #7850b6;
+  background: linear-gradient(135deg,#fff,#eae0ff);
+}
+.decorated-character-panel .contact-profile-kicker { display: none; }
+.decorated-character-panel .contact-profile-avatar {
+  width: 30%; height: auto; aspect-ratio: 1; margin: 0 auto;
+  overflow: hidden; display: grid; place-items: center;
+  border: 2px solid #e6c5a0; border-radius: 50%;
+  background: linear-gradient(145deg,#967add,#6549ad); color: #fff;
+  box-shadow: 0 0 0 3px #fff9, 0 0 0 4px #c7a3ed;
+  font-size: clamp(22px, 3vw, 32px);
+}
+.decorated-character-panel .contact-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.decorated-character-panel .contact-profile-card h2 { color: #493881; font-size: 20px; margin: 14px 0 8px; overflow-wrap: anywhere; }
+.decorated-character-panel .contact-type { display: none; }
+.decorated-character-panel .contact-profile-rows { margin: 18px 0; display: grid; gap: 8px; border: 0; }
+.decorated-character-panel .contact-profile-rows > div {
+  padding: 10px 9px; gap: 8px; min-width: 0;
+  border: 1px solid #ceb9eb; border-radius: 14px;
+  background: linear-gradient(120deg,#fff9,#ede5ff99);
+}
+.decorated-character-panel .contact-profile-rows span { flex-shrink: 0; color: #9474c5; font-size: 11px; }
+.decorated-character-panel .contact-profile-rows strong { min-width: 0; max-width: 64%; color: #514181; font-size: 11px; }
+.decorated-character-panel .contact-profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.decorated-character-panel .edit-character-avatar,
+.decorated-character-panel .delete-character-button { margin: 0; min-width: 0; padding: 12px 5px; border-radius: 12px; font-size: 11px; border: 1px solid #d6b3aa; }
+.decorated-character-panel .edit-character-avatar { background: linear-gradient(135deg,#9472d5,#6545ad); color: #fff; }
+.decorated-character-panel .delete-character-button { background: linear-gradient(135deg,#fff,#f1eaff); color: #d64b69; }

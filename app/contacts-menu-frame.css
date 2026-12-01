@@ -1,0 +1,30 @@
+.contacts-add-menu.contacts-add-menu-floating {
+  width: 220px;
+  height: 220px;
+  max-height: calc(100dvh - 16px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 57px 35px 44px 48px;
+  gap: 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--skin-contacts-menu-frame, url('/contacts-menu-frame.png')) center / contain no-repeat;
+  box-shadow: none;
+}
+.contacts-add-menu.contacts-add-menu-floating::before { content: none; }
+.contacts-add-menu.contacts-add-menu-floating button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 4px;
+  gap: 5px;
+  background: transparent;
+  color: #514074;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.contacts-add-menu.contacts-add-menu-floating button:not(:disabled):hover { background: #d6c3f466; }
+.contacts-add-menu.contacts-add-menu-floating button:focus-visible { outline: 2px solid #9472c9; outline-offset: -2px; }
+.contacts-add-menu.contacts-add-menu-floating button:disabled { background: transparent; color: #a79ab9; }
+.contacts-add-menu.contacts-add-menu-floating span { flex: 0 0 18px; }

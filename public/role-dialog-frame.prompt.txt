@@ -1,0 +1,1 @@
+Built-in imagegen edit of the supplied role-creation mockup. Remove all interior text, tabs, fields, buttons, counts and close icon. Preserve the outer lavender floral frame, ribbons, jewels and peripheral butterflies. Inpaint a pale lavender interior. Replace exterior checkerboard with real alpha transparency. Preserve portrait framing.

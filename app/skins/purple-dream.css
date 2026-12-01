@@ -1,0 +1,71 @@
+/* Complete current skin: preserve the established stylesheet order. */
+@import "../globals.css";
+@import "../auth-theme.css";
+@import "../friend-directory.css";
+@import "../character-directory.css";
+@import "../announcements.css";
+@import "../chat.css";
+@import "../workspace-navigation.css";
+@import "../forum-theme.css";
+@import "../story-creation-page.css";
+@import "../responsive-workspace.css";
+@import "../account-profile-page.css";
+@import "../settings-banner.css";
+@import "../favorites-layout.css";
+@import "../announcement-responsive.css";
+@import "../admin-overview-layout.css";
+@import "../delete-friend-dialog.css";
+@import "../contacts-menu-frame.css";
+@import "../group-dialog-frame.css";
+@import "../add-friend-frame.css";
+@import "../role-dialog-frame.css";
+@import "../character-profile-dialog.css";
+@import "../friend-profile-dialog.css";
+@import "../story-hall-canvas.css";
+@import "../story-actions.css";
+@import "../contacts-scrollbar.css";
+@import "../character-avatar-dialog.css";
+
+/* Section titles share the announcement heading's typography and ornaments. */
+.app-shell :is(.forum-page .community-header, .settings-page-head) h1 {
+  display: block;
+  margin: 0;
+  font-family: Georgia, 'Songti SC', 'SimSun', serif;
+  font-size: 40px;
+  letter-spacing: 5px;
+  color: #fff2dc;
+  text-shadow: 0 3px 18px #352e60;
+}
+
+.app-shell :is(.forum-page .community-header, .settings-page-head) h1::before {
+  content: '✧';
+  margin-right: 20px;
+  font-size: 1em;
+  color: #ecd1b2;
+}
+
+.app-shell :is(.forum-page .community-header, .settings-page-head) h1::after {
+  content: ' ──';
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  background: none;
+  font-size: 24px;
+  color: #dbc5b8;
+}
+
+@media (max-width: 700px) {
+  .app-shell :is(.forum-page .community-header, .settings-page-head) h1 {
+    font-size: 27px;
+    letter-spacing: 2px;
+  }
+
+  .app-shell :is(.forum-page .community-header, .settings-page-head) h1::before {
+    margin-right: 6px;
+  }
+
+  .app-shell :is(.forum-page .community-header, .settings-page-head) h1::after {
+    display: none;
+  }
+}

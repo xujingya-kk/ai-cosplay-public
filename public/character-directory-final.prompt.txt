@@ -1,0 +1,7 @@
+Use case: precise-object-edit
+Asset type: 3:2 background for a dynamic AI character contact profile page, excluding the persistent far-left app navigation rail.
+Input images: Image 1 is the visual composition reference.
+Primary request: Preserve the night-time fantasy conservatory: arched glass ceiling filled with deep starry sky, ornate gold hanging stars and crystal ornaments, luminous butterflies, purple irises around the lower edges, a book stack and crystal globe at lower left, reflective water-tiled floor, distant castle through right windows, and wispy curtains. Remove all application interface content: no sidebar, no search field, no avatars, no character portrait, no letters, no labels, no profile cards, no data rows, no controls, no buttons, no icons. Fill removed regions with coherent matching scenery.
+Composition/framing: leave the leftmost 20 percent dark and low-detail for a translucent contact list; reserve the central 50 percent as a softly luminous low-detail ornate frame area for a live character profile card. Keep scene decorative elements around, never inside, the usable card area.
+Style/medium: detailed luminous anime fantasy illustration, violet, indigo, white and gold.
+Constraints: no people, no text, no watermark, no UI.

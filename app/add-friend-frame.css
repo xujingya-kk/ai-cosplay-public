@@ -1,0 +1,40 @@
+.modal-backdrop:has(> .friend-modal) { z-index: 50; }
+.friend-modal {
+  position: relative;
+  isolation: isolate;
+  width: min(720px, calc(100vw - 24px), calc((100dvh - 24px) * 1.09333));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1312 / 1200;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  color: #574077;
+}
+.friend-modal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--skin-add-friend-frame-clean, url('/add-friend-frame-clean.png')) center / contain no-repeat; pointer-events: none; }
+.friend-modal-content { position: absolute; inset: 20% 14% 19%; display: flex; flex-direction: column; min-height: 0; }
+.friend-modal header { position: static; flex: 0 0 34px; height: 34px; background: transparent; border: 0; }
+.friend-modal h2 { font-size: 18px; color: #61438b; }
+.friend-modal header button { width: 32px; height: 32px; border: 1px solid #c5ace3; border-radius: 50%; background: #ffffff99; color: #8864b9; line-height: 1; }
+.friend-modal .friend-search-row { flex: 0 0 auto; gap: 10px; padding: 12px 0 20px; }
+.friend-modal .friend-search-row > div { min-width: 0; background: #ffffff9c; border-color: #c4a9e9; border-radius: 12px; }
+.friend-modal .friend-search-row > button { flex: 0 0 64px; width: 64px; border-radius: 12px; background: #9470cd; }
+.friend-modal .friend-search-row > button:disabled { background: #d6c5ed; }
+.friend-modal-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b299d6 transparent; }
+.friend-modal .friend-search-error { margin: 0 0 10px; }
+.friend-modal .friend-search-result { margin: 0 0 12px; padding: 12px; gap: 8px; background: #ffffffa3; border-color: #dac8ed; }
+.friend-modal .friend-search-result > button { flex: 0 0 auto; padding: 8px 10px; }
+.friend-modal .incoming-friend-requests { margin: 8px 0 0; padding-top: 12px; border-top: 0; }
+.friend-modal .friend-request-item { border-color: #d8c5eb; }
+.friend-modal .friend-request-item > button { flex: 0 0 auto; }
+.friend-modal .friend-request-title strong { color: #6d4e94; }
+.friend-modal .friend-request-empty { color: #9580ae; }
+.friend-modal button:focus-visible, .friend-modal .friend-search-row > div:focus-within { outline: 2px solid #9570c9; outline-offset: -2px; }
+@media (max-width: 560px), (max-height: 480px) {
+  .friend-modal { width: min(520px, calc(100vw - 24px)); height: min(580px, calc(100dvh - 24px)); aspect-ratio: auto; border: 1px solid #c7afe3; border-radius: 20px; background: #f3edfc; }
+  .friend-modal::before { opacity: .25; }
+  .friend-modal-content { inset: 22px 18px; }
+  .friend-modal .friend-search-result { flex-wrap: wrap; }
+  .friend-modal .friend-request-item { flex-wrap: wrap; }
+}

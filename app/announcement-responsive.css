@@ -1,0 +1,117 @@
+/* Scale artwork and its contents from the same 1100px-wide design. */
+.app-shell:has(.announcement-directory) .announcement-composer {
+  --editor-unit: min(1px, .090909cqw);
+  container-type: normal;
+  height: calc(458.24 * var(--editor-unit));
+  min-height: 0;
+  padding: calc(86 * var(--editor-unit)) calc(120 * var(--editor-unit)) calc(70 * var(--editor-unit));
+  display: grid;
+  grid-template-rows: calc(20 * var(--editor-unit)) calc(44 * var(--editor-unit)) minmax(0, 1fr) auto;
+  gap: calc(8 * var(--editor-unit));
+  background-size: contain;
+  margin-bottom: calc(24 * var(--editor-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-composer > strong {
+  margin: 0; font-size: calc(15 * var(--editor-unit)); line-height: 1.3;
+}
+.app-shell:has(.announcement-directory) .announcement-composer input,
+.app-shell:has(.announcement-directory) .announcement-composer textarea {
+  margin: 0; width: 100%; min-height: 0; height: 100%;
+  padding: calc(10 * var(--editor-unit)) calc(14 * var(--editor-unit));
+  font-size: calc(15 * var(--editor-unit)); line-height: 1.5;
+  border-radius: calc(10 * var(--editor-unit)); box-sizing: border-box;
+}
+.app-shell:has(.announcement-directory) .announcement-composer textarea {
+  resize: none; overflow-y: auto;
+}
+.app-shell:has(.announcement-directory) .announcement-composer > button {
+  width: auto; min-width: 0; min-height: 0; margin: 0;
+  justify-self: end;
+  padding: calc(10 * var(--editor-unit)) calc(24 * var(--editor-unit));
+  font-size: calc(14 * var(--editor-unit)); line-height: 1.4;
+  border-radius: calc(10 * var(--editor-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-composer:has(.auth-error) {
+  grid-template-rows: calc(20 * var(--editor-unit)) calc(44 * var(--editor-unit)) minmax(0, 1fr) auto auto;
+}
+.app-shell:has(.announcement-directory) .announcement-composer .auth-error {
+  margin: 0; padding: calc(4 * var(--editor-unit));
+  font-size: calc(12 * var(--editor-unit)); line-height: 1.4;
+}
+.app-shell:has(.announcement-directory) {
+  background-size: cover;
+  background-position: center;
+}
+.app-shell:has(.announcement-directory) .community-feed {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+/* Keep the editor outside the list scroller; never shrink its form controls. */
+.app-shell:has(.announcement-directory) .community-feed > .announcement-composer {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+.app-shell:has(.announcement-directory) .announcement-list-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #b9a0d980 transparent;
+  padding-bottom: 12px;
+}
+.app-shell:has(.announcement-directory) .announcement-composer + .announcement-list-scroll {
+  /* Reclaim empty artwork space without covering the publish button. */
+  margin-top: calc(-40 * min(1px, .090909cqw));
+}
+.announcement-list-scroll:focus-visible {
+  outline: 2px solid #b9a0d9;
+  outline-offset: -2px;
+}
+.app-shell:has(.announcement-directory) .announcement-card {
+  --announcement-unit: min(1px, .090909cqw);
+  container-type: normal;
+  height: calc(457.77 * var(--announcement-unit));
+  padding: calc(146 * var(--announcement-unit)) calc(187 * var(--announcement-unit)) calc(115 * var(--announcement-unit)) calc(154 * var(--announcement-unit));
+  grid-template-rows: calc(44 * var(--announcement-unit)) calc(35 * var(--announcement-unit)) minmax(0, 1fr);
+}
+.app-shell:has(.announcement-directory) .announcement-card::before {
+  background-size: contain;
+}
+.app-shell:has(.announcement-directory) .announcement-card .community-author {
+  min-height: 0; gap: calc(11 * var(--announcement-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-card .community-avatar {
+  width: calc(42 * var(--announcement-unit)); height: calc(42 * var(--announcement-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-card .community-author strong { font-size: calc(15 * var(--announcement-unit)); }
+.app-shell:has(.announcement-directory) .announcement-card .community-author small { font-size: calc(11 * var(--announcement-unit)); margin-top: calc(4 * var(--announcement-unit)); }
+.app-shell:has(.announcement-directory) .announcement-card h2 {
+  font-size: calc(20 * var(--announcement-unit)); padding: calc(3 * var(--announcement-unit)) 0 calc(8 * var(--announcement-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-card > p {
+  font-size: calc(16 * var(--announcement-unit)); padding-right: calc(8 * var(--announcement-unit));
+  /* Stay inside the remaining grid row, even when the artwork is scaled down. */
+  height: 100%;
+  max-height: min(10.8em, 100%);
+  max-height: min(6lh, 100%);
+  box-sizing: border-box;
+}
+.app-shell:has(.announcement-directory) .announcement-card > .announcement-actions {
+  left: 83.15%; right: auto; transform: translateX(-50%);
+  width: calc(62 * var(--announcement-unit)); padding: calc(5 * var(--announcement-unit));
+  gap: calc(7 * var(--announcement-unit)); border-radius: calc(20 * var(--announcement-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-actions button {
+  width: calc(52 * var(--announcement-unit)); min-height: calc(58 * var(--announcement-unit));
+  padding: calc(2 * var(--announcement-unit)); border-radius: calc(12 * var(--announcement-unit));
+}
+.app-shell:has(.announcement-directory) .announcement-actions img { width: calc(42 * var(--announcement-unit)); height: calc(42 * var(--announcement-unit)); }
+.app-shell:has(.announcement-directory) .announcement-actions span { font-size: calc(10 * var(--announcement-unit)); line-height: calc(14 * var(--announcement-unit)); }
+.app-shell:has(.announcement-directory) .announcement-card + .announcement-card { margin-top: calc(-80 * var(--announcement-unit)); }

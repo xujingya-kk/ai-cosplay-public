@@ -1,0 +1,14 @@
+/* Keep contact lists and the adjacent content scrollable, with a quiet translucent lavender thumb. */
+:is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail) {
+  scrollbar-width: thin;
+  scrollbar-color: #b9a0d980 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail) { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail)::-webkit-scrollbar { width: 5px; height: 5px; background: transparent; }
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail)::-webkit-scrollbar-track { background: transparent; border: 0; box-shadow: none; }
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail)::-webkit-scrollbar-thumb { background: #b9a0d980; border-radius: 999px; min-height: 32px; }
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail)::-webkit-scrollbar-thumb:hover { background: #b9a0d9b3; }
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  :is(.sidebar .contacts-directory, .app-shell .chat-panel .conversation, .app-shell > .contact-detail)::-webkit-scrollbar-corner { background: transparent; }
+}

@@ -1,0 +1,7 @@
+Use case: precise-object-edit
+Asset type: full-screen 3:2 background for a dynamic friends contact-detail web page, excluding the persistent far-left application navigation rail.
+Input images: Image 1 is a style and composition reference.
+Primary request: Preserve the luminous purple-blue fantasy glass conservatory: tall arched windows, hanging golden stars and crystal ornaments, sheer curtains at right, a distant castle outside, iris flowers and books/crystal globe around the lower edges, scattered butterflies, and reflective tiled floor. Remove ALL app UI from the reference: no left contact sidebar, no search box, no people or avatar portraits, no profile panel, no white card, no text, no buttons, no inputs, no labels, no icons. Seamlessly reconstruct the removed areas with coherent environmental art.
+Composition/framing: 3:2 wide composition. Keep the leftmost 20 percent darker and calmer to support a translucent dynamic sidebar. Keep a large centered bright, pale, low-detail space with subtle gold floral borders appropriate for a dynamic profile card, but do not include any card or any UI.
+Style/medium: high-detail ethereal anime fantasy illustration.
+Constraints: no people, no letters, no logos, no watermark, no interface elements.
